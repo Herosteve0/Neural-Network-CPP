@@ -1,12 +1,10 @@
-﻿#include "NetworkStorer.h"
+﻿#include "../../include/system/NetworkStorer.hpp"
 
 #include <filesystem>
 #include <fstream>
-#include "../Backend/Backend.h"
 
 namespace NeuralNetwork::System {
-
-    static std::string getFilePath() {
+    std::string getFilePath() {
         std::string filepath = std::filesystem::current_path().string();
         const std::string suffix = "cmake-build-debug";
 
@@ -53,8 +51,7 @@ namespace NeuralNetwork::System {
         this->filepath = std::filesystem::current_path().append(filepath).string();
     }
 
-
-    NetworkInstance NetworkStorer::Load(Backend backend) {
+    void NetworkStorer::Save(NetworkInstance instance) {
     }
 
     /**

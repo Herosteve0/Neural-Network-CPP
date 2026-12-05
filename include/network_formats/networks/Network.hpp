@@ -3,19 +3,19 @@
 
 #include <vector>
 
-#include "../Backend/Backend.h"
-#include "../Data/Random.h"
-#include "Layers/BaseLayer.h"
+#include "../../backend/Backend.hpp"
+#include "../../data/Random.hpp"
+#include "../layers/BaseLayer.hpp"
 
 namespace NeuralNetwork::Format {
     class Network {
-        std::vector<Layers::BaseLayer> layers;
-        BackendCore::Backend backend;
+        std::vector<Layers::BaseLayer*> layers;
+        BackendCore::Backend* backend;
     public:
-        Network(std::vector<int> layers, BackendCore::Backend backend, Data::Random random) : backend(backend) {}
-        Network(std::vector<int> layers, BackendCore::Backend backend) : backend(backend) {}
+        Network(std::vector<int> layers, BackendCore::Backend* backend, Data::Random* random) : backend(backend) {}
+        Network(std::vector<int> layers, BackendCore::Backend* backend) : backend(backend) {}
 
-        BackendCore::Backend getBackend() const;
+        BackendCore::Backend* getBackend() const;
 
         int size() const;
         std::vector<int> layerSizes() const;

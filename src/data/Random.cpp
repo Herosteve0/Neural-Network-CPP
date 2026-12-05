@@ -1,4 +1,4 @@
-﻿#include "Random.h"
+﻿#include "../../include/data/Random.hpp"
 
 #include <chrono>
 
@@ -12,7 +12,7 @@ namespace NeuralNetwork::Data {
     }
 
     float Random::Next() {
-        std::uniform_real_distribution<float> distribution(0.0, 1.0);
+        std::uniform_real_distribution<float> distribution(0.0f, 1.0f);
         return distribution(generator);
     }
 

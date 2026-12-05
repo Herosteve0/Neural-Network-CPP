@@ -1,4 +1,4 @@
-﻿#include "DataStructs.h"
+﻿#include "../../include/data/DataStructs.hpp"
 
 namespace NeuralNetwork::Data {
     DataBatch::DataBatch(const std::span<MnistDataSample> data) : BatchBase(data) {}

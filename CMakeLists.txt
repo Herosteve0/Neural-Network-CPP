@@ -5,33 +5,26 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(
-    Neural_Network+C++ main.cpp
+add_executable(Neural_Network+C++
+        main.cpp
 
-    NetworkFormat/Layers/BaseLayer.cpp
-    NetworkFormat/Layers/BaseLayer.h
+        src/backend/CpuBackend.cpp
 
-        Backend/Backend.cpp
-        Backend/Backend.h
+        src/data/tensors/Tensor.tpp
+        src/data/tensors/CpuTensor.tpp
+        src/data/MnistDataset.cpp
+        src/data/DataStructs.cpp
+        src/data/DataStructs.tpp
+        src/data/Random.cpp
 
-        Data/Tensors/Tensor.h
-        Data/Tensors/Tensor.hpp
+        src/network_formats/layers/BaseLayer.cpp
+        src/network_formats/networks/Network.cpp
 
-        Data/Tensors/CpuTensor.hpp
-        Data/Tensors/CpuTensor.h
-        Data/DataStructs.h
-        Data/DataStructs.cpp
-        Data/DataStructs.hpp
-        Data/Random.cpp
-        Data/Random.h
-        Data/MnistDataset.cpp
-        Data/MnistDataset.h
-        System/NetworkStorer.cpp
-        System/NetworkStorer.h
-        NetworkFormat/Network.cpp
-        NetworkFormat/Network.h
-        NetworkFormat/Layers/HiddenLayer.cpp
-        NetworkFormat/Layers/HiddenLayer.h
-        Backend/CpuBackend.cpp
-        Backend/CpuBackend.h
+        src/system/NetworkStorer.cpp
+)
+
+target_include_directories(
+        Neural_Network+C++ PRIVATE
+
+        ${CMAKE_SOURCE_DIR}/include
 )

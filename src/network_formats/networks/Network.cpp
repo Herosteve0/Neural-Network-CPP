@@ -1,8 +1,8 @@
-﻿#include "Network.h"
+﻿#include "../../../include/network_formats/networks/Network.hpp"
 
 namespace NeuralNetwork::Format {
 
-    BackendCore::Backend Network::getBackend() const {
+    BackendCore::Backend* Network::getBackend() const {
         return backend;
     }
 
@@ -13,7 +13,7 @@ namespace NeuralNetwork::Format {
     std::vector<int> Network::layerSizes() const {
         std::vector<int> r = std::vector<int>(layers.size());
         for (int i = 0; i < r.size(); ++i) {
-            r[i] = layers[i].size();
+            r[i] = layers[i]->size();
         }
         return r;
     }

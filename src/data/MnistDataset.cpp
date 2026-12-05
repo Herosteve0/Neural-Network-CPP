@@ -1,9 +1,8 @@
-﻿#include "MnistDataset.h"
+﻿#include "../../include/system/NetworkStorer.hpp"
+#include "../../include/data/MnistDataset.hpp"
 
 #include <filesystem>
 #include <iostream>
-
-#include "../System/NetworkStorer.h"
 
 
 namespace NeuralNetwork::Data {
@@ -37,34 +36,34 @@ namespace NeuralNetwork::Data {
         return value;
     }
 
-    const std::string Filepath = System::getFilePath() + "MnistDataset\\";
-
-    std::vector<MnistDataSample> MnistDataset::loadAllTrainingData() {
-        MnistDataset dataset = MnistDataset(MNIST_SET_TRAINING);
+    std::vector<MnistDataSample> MnistDataset::loadAllTrainingData(const std::string& filePath) {
+        MnistDataset dataset(MNIST_SET_TRAINING, filePath);
         return dataset.readBatch(dataset.size);
     }
-    std::vector<MnistDataSample> MnistDataset::loadAllTestingData() {
-        MnistDataset dataset = MnistDataset(MNIST_SET_TESTING);
+    std::vector<MnistDataSample> MnistDataset::loadAllTestingData(const std::string& filePath) {
+        MnistDataset dataset(MNIST_SET_TESTING, filePath);
         return dataset.readBatch(dataset.size);
     }
 
-    MnistDataset::MnistDataset(MnistSets setType) :
-        _imageReader(Filepath + (setType == MNIST_SET_TRAINING ? "train" : "t10k") + "-images.idx3-ubyte"),
-        _labelReader(Filepath + (setType == MNIST_SET_TRAINING ? "train" : "t10k") + "-labels.idx1-ubyte") {
+    MnistDataset::MnistDataset(const MnistSets setType, const std::string& filePath) :
+        _imageReader(filePath + (setType == MNIST_SET_TRAINING ? "train" : "t10k") + "-images.idx3-ubyte"),
+        _labelReader(filePath + (setType == MNIST_SET_TRAINING ? "train" : "t10k") + "-labels.idx1-ubyte") {
 
-        int imageMagicNumber = _imageReader.readInt32();
+        const int imageMagicNumber = _imageReader.readInt32();
         if (imageMagicNumber != IMAGE_MAGIC_NUMBER)
-            throw std::runtime_error("Wrong image magic number. Expected " + std::to_string(IMAGE_MAGIC_NUMBER) + ", got " + std::to_string(imageMagicNumber));
+            throw std::runtime_error(
+                "Wrong image magic number. Expected " + std::to_string(IMAGE_MAGIC_NUMBER) + ", got " + std::to_string(imageMagicNumber)
+            );
 
-        int labelMagicNumber = _labelReader.readInt32();
+        const int labelMagicNumber = _labelReader.readInt32();
         if (labelMagicNumber != LABEL_MAGIC_NUMBER)
             throw std::runtime_error("Wrong label magic number. Expected " + std::to_string(LABEL_MAGIC_NUMBER) + ", got " + std::to_string(labelMagicNumber));
 
-        int sizeImage = _imageReader.readInt32();
-        int sizeLabel = _labelReader.readInt32();
+        const int sizeImage = _imageReader.readInt32();
+        const int sizeLabel = _labelReader.readInt32();
 
-        if (sizeImage != sizeLabel)
-            throw std::runtime_error("Mnist Dataset image and label size not matching. Check for file corruption.");
+        if (sizeImage <= 0 || sizeImage != sizeLabel)
+            throw std::runtime_error("Mnist image and label counts are invalid or do not match.");
 
         size = sizeImage;
         index = 0;
@@ -83,8 +82,10 @@ namespace NeuralNetwork::Data {
 
         std::vector<MnistDataSample> r(rSize);
 
+        const int arraySize = rows * cols;
+
         for (int i = 0; i < rSize; i++) {
-            std::array<float, 784> values = std::array<float, 784>();
+            std::vector<float> values = std::vector<float>(arraySize);
             for (float & value : values) {
                 value = static_cast<float>(_imageReader.readByte()) / 255;
             }

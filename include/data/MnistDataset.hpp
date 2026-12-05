@@ -4,7 +4,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
-#include "DataStructs.h"
+#include "DataStructs.hpp"
 
 namespace NeuralNetwork::Data {
     class MnistDatasetReader {
@@ -56,18 +56,18 @@ namespace NeuralNetwork::Data {
         const int IMAGE_MAGIC_NUMBER = 2051;
         const int LABEL_MAGIC_NUMBER = 2049;
     public:
-        MnistDataset(MnistSets setType);
+        explicit MnistDataset(MnistSets setType, const std::string& filePath);
         ~MnistDataset();
 
         /**
          * Returns the whole training data in a vector.
          */
-        static std::vector<MnistDataSample> loadAllTrainingData();
+        static std::vector<MnistDataSample> loadAllTrainingData(const std::string& filePath);
 
         /**
          * Returns the whole testing data in a vector.
          */
-        static std::vector<MnistDataSample> loadAllTestingData();
+        static std::vector<MnistDataSample> loadAllTestingData(const std::string& filePath);
 
         std::vector<MnistDataSample> readBatch(int batchSize);
     };

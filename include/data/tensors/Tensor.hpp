@@ -41,6 +41,6 @@ namespace NeuralNetwork::Data::Tensors {
     };
 }
 
-#include "Tensor.hpp"
+#include "../../../src/data/tensors/Tensor.tpp"
 
 #endif

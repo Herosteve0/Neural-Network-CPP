@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include "../../include/data/DataStructs.hpp"
+
 namespace NeuralNetwork::Data {
     template<typename TSelf, typename TItem>
     BatchBase<TSelf, TItem>::BatchBase(std::span<TItem> data) {

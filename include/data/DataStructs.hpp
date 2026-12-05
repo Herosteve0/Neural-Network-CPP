@@ -2,7 +2,7 @@
 #define NEURAL_NETWORK_C_DATASTRUCTS_H
 
 #include <span>
-#include "Random.h"
+#include "Random.hpp"
 
 namespace NeuralNetwork::Data {
     template <typename TSelf, typename TItem>
@@ -39,11 +39,11 @@ namespace NeuralNetwork::Data {
     };
 
     struct MnistDataSample {
-        std::array<float, 784> Values;
+        std::vector<float> Values;
         int Label;
 
         MnistDataSample() = default;
-        MnistDataSample(const std::array<float, 784> &values, int label) : Values(values), Label(label) {};
+        MnistDataSample(const std::vector<float> &values, const int label) : Values(values), Label(label) {}
     };
 
     class DataBatch final : public BatchBase<DataBatch, MnistDataSample> {
@@ -72,6 +72,6 @@ namespace NeuralNetwork::Data {
     };
 }
 
-#include "DataStructs.hpp"
+#include "../../src/data/DataStructs.tpp"
 
 #endif

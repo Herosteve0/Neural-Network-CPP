@@ -3,15 +3,15 @@
 
 #include <fstream>
 #include <string>
-#include "../Backend/Backend.h"
-#include "../NetworkFormat/Network.h"
+#include "../backend/Backend.hpp"
+#include "../network_formats/networks/Network.hpp"
 
 using NeuralNetwork::BackendCore::Backend;
 using NeuralNetwork::Format::NetworkInstance;
 
 namespace NeuralNetwork::System {
-    static std::string getFilePath();
-    static const std::string NETWORK_FILE_HEADER = "NeuralNetworkEduProject";
+    std::string getFilePath();
+    constexpr std::string NETWORK_FILE_HEADER = "NeuralNetwork";
 
     class BinaryNetworkReader {
         std::ifstream stream;
@@ -35,7 +35,7 @@ namespace NeuralNetwork::System {
         explicit NetworkStorer(const std::string &filepath);
 
         void Save(NetworkInstance instance);
-        NetworkInstance Load(Backend backend);
+        NetworkInstance Load(Backend* backend);
         float LoadAccuracy() const;
     };
 }

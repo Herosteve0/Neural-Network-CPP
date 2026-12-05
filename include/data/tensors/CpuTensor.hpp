@@ -1,7 +1,7 @@
 ﻿#ifndef NEURAL_NETWORK_C_CPUTENSOR_H
 #define NEURAL_NETWORK_C_CPUTENSOR_H
 
-#include "Tensor.h"
+#include "Tensor.hpp"
 
 namespace NeuralNetwork::Data::Tensors {
     template <typename T>
@@ -28,6 +28,6 @@ namespace NeuralNetwork::Data::Tensors {
     };
 }
 
-#include "CpuTensor.hpp"
+#include "../../../src/data/tensors/CpuTensor.tpp"
 
 #endif

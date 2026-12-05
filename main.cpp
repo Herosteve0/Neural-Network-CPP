@@ -1,8 +1,8 @@
 ﻿#include <iostream>
 
-#include "Data/DataStructs.h"
-#include "Data/MnistDataset.h"
-#include "Data/Tensors/CpuTensor.h"
+#include "data/DataStructs.hpp"
+#include "data/MnistDataset.hpp"
+#include "data/tensors/CpuTensor.hpp"
 
 using namespace NeuralNetwork::Data;
 using namespace NeuralNetwork::Data::Tensors;
