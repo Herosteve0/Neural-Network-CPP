@@ -1,6 +1,8 @@
 ﻿#ifndef NEURAL_NETWORK_C_BASELAYER_H
 #define NEURAL_NETWORK_C_BASELAYER_H
 
+#include "../../Backend/Backend.h"
+#include "../../Data/Random.h"
 #include "../../Data/Tensors/Tensor.h"
 
 namespace NeuralNetwork::Format::Layers {
@@ -8,10 +10,17 @@ namespace NeuralNetwork::Format::Layers {
     using namespace NeuralNetwork::Data::Tensors;
 
     class BaseLayer {
+    protected:
         int neuron_count;
-        BaseLayer* next_layer;
+        BackendCore::Backend backend;
+        ~BaseLayer() = default;
+
+        static Tensor<float> createDefaultBias(int size, BackendCore::Backend backend);
+        static Tensor<float> createDefaultWeights(int size, BackendCore::Backend backend, Data::Random random);
     public:
-        BaseLayer(int size);
+        BaseLayer(const int size, const BackendCore::Backend backend) : neuron_count(size), backend(backend) {};
+
+        int size() const;
 
         virtual void Forward(Tensor<float> input, Tensor<float> valuesOut, Tensor<float> activationOut);
 

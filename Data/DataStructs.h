@@ -2,7 +2,6 @@
 #define NEURAL_NETWORK_C_DATASTRUCTS_H
 
 #include <span>
-#include <vector>
 #include "Random.h"
 
 namespace NeuralNetwork::Data {
@@ -10,7 +9,7 @@ namespace NeuralNetwork::Data {
     class BatchBase {
         std::span<TItem> _data;
     protected:
-        virtual TSelf CreateBatch(std::span<TItem> data) const = 0;
+        [[nodiscard]] virtual TSelf CreateBatch(std::span<TItem> data) const = 0;
     public:
         virtual ~BatchBase() = default;
 
@@ -19,25 +18,37 @@ namespace NeuralNetwork::Data {
         /**
          * Returns the size of the batch.
          */
-        int GetSize() const;
+        [[nodiscard]] int GetSize() const;
 
         TItem operator[](int index) {
             return _data[index];
         }
 
+        /**
+         * Copies a slice of the batch to a new one.
+         * @param index offset in the span.
+         * @param length length to copy from offset.
+         * @return a data batch that contains the subset of the elements.
+         */
         TSelf GetSmallBatch(int index, int length) const;
 
+        /**
+         * Shuffles the elements around.
+         */
         void Shuffle(Random random);
     };
 
     struct MnistDataSample {
-        std::vector<float> Values;
+        std::array<float, 784> Values;
         int Label;
+
+        MnistDataSample() = default;
+        MnistDataSample(const std::array<float, 784> &values, int label) : Values(values), Label(label) {};
     };
 
     class DataBatch final : public BatchBase<DataBatch, MnistDataSample> {
     protected:
-        DataBatch CreateBatch(std::span<MnistDataSample> data) const override;
+        [[nodiscard]] DataBatch CreateBatch(std::span<MnistDataSample> data) const override;
     public:
         explicit DataBatch(std::span<MnistDataSample> data);
 
@@ -47,11 +58,14 @@ namespace NeuralNetwork::Data {
     struct MnistDataGuess {
         MnistDataSample Data;
         int Prediction{};
+
+        MnistDataGuess() = default;
+        MnistDataGuess(const MnistDataSample &data, const int prediction) : Data(data), Prediction(prediction) {};
     };
 
     class GuessBatch final : public BatchBase<GuessBatch, MnistDataGuess> {
     protected:
-        GuessBatch CreateBatch(std::span<MnistDataGuess> data) const override;
+        [[nodiscard]] GuessBatch CreateBatch(std::span<MnistDataGuess> data) const override;
     public:
         explicit GuessBatch(std::span<MnistDataGuess> data);
         explicit GuessBatch(MnistDataGuess data);

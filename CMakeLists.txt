@@ -11,8 +11,8 @@ add_executable(
     NetworkFormat/Layers/BaseLayer.cpp
     NetworkFormat/Layers/BaseLayer.h
 
-    Backend/Backend.cpp
-    Backend/Backend.h
+        Backend/Backend.cpp
+        Backend/Backend.h
 
         Data/Tensors/Tensor.h
         Data/Tensors/Tensor.hpp
@@ -24,4 +24,14 @@ add_executable(
         Data/DataStructs.hpp
         Data/Random.cpp
         Data/Random.h
+        Data/MnistDataset.cpp
+        Data/MnistDataset.h
+        System/NetworkStorer.cpp
+        System/NetworkStorer.h
+        NetworkFormat/Network.cpp
+        NetworkFormat/Network.h
+        NetworkFormat/Layers/HiddenLayer.cpp
+        NetworkFormat/Layers/HiddenLayer.h
+        Backend/CpuBackend.cpp
+        Backend/CpuBackend.h
 )

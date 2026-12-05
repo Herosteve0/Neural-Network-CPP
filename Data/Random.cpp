@@ -7,7 +7,7 @@ namespace NeuralNetwork::Data {
         std::random_device rd;
         generator.seed(rd());
     }
-    Random::Random(unsigned int seed) {
+    Random::Random(const unsigned int seed) {
         generator.seed(seed);
     }
 
